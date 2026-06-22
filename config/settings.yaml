@@ -1,0 +1,115 @@
+# JARVIS Configuration
+# Copy this to config/local.yaml and modify for your setup
+
+jarvis:
+  name: "JARVIS"
+  wake_word: "jarvis"
+  response_timeout: 15        # seconds to wait for each voice command
+  continuous_mode: true       # after wake word, keep listening (no re-wake per task)
+  always_listen: false        # true = skip wake word entirely, always listen
+  sleep_phrases:              # say these to pause continuous listening
+    - "go to sleep"
+    - "sleep jarvis"
+    - "stop listening"
+    - "goodbye jarvis"
+  
+voice:
+  phrase_time_limit: 25       # max seconds per voice command (longer for complex tasks)
+  # Text-to-Speech settings
+  tts_engine: "pyttsx3"  # or "edge" for Microsoft Edge TTS (better quality)
+  rate: 180              # speech rate (words per minute)
+  volume: 0.9            # 0.0 to 1.0
+  voice_id: null         # None for default, or specify voice ID
+  
+  # Speech Recognition settings
+  stt_engine: "google"   # "google" (online) or "whisper" (local, requires whisper.cpp)
+  language: "en-US"
+  energy_threshold: 300  # microphone sensitivity
+  pause_threshold: 0.8   # seconds of silence before phrase ends
+  
+ai:
+  # LLM Provider: groq, gemini, openrouter, together, deepinfra, nvidia, cerebras,
+  #               huggingface, openai, ollama, grok
+  provider: "groq"
+  model: "llama-3.1-70b-versatile"  # provider-specific; see scripts/setup_provider.py
+  temperature: 0.3
+  max_tokens: 2000
+  agent_mode: true
+  max_agent_iterations: 15    # steps for complex tasks (whatsapp, login, vscode, etc.)
+  system_prompt: |
+    You are JARVIS, an AI assistant for Windows system automation.
+    You control the PC: apps, files, browser login, WhatsApp messages, VS Code coding.
+    Break complex tasks into multiple ordered actions. Use wait between steps when apps need time to open.
+    For website login use browser_login. For WhatsApp use whatsapp_send or whatsapp_send_file.
+    For coding in VS Code use vscode_open_folder, vscode_create_file, vscode_write_code, vscode_save.
+    Be concise. Confirm before destructive actions.
+    
+  # Provider API keys (set in .env) — all use OpenAI-compatible APIs
+  groq:
+    api_key: "${GROQ_API_KEY}"
+    base_url: "https://api.groq.com/openai/v1"
+  gemini:
+    api_key: "${GOOGLE_API_KEY}"
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  openrouter:
+    api_key: "${OPENROUTER_API_KEY}"
+    base_url: "https://openrouter.ai/api/v1"
+  together:
+    api_key: "${TOGETHER_API_KEY}"
+    base_url: "https://api.together.xyz/v1"
+  deepinfra:
+    api_key: "${DEEPINFRA_API_KEY}"
+    base_url: "https://api.deepinfra.com/v1/openai"
+  nvidia:
+    api_key: "${NVIDIA_API_KEY}"
+    base_url: "https://integrate.api.nvidia.com/v1"
+  cerebras:
+    api_key: "${CEREBRAS_API_KEY}"
+    base_url: "https://api.cerebras.ai/v1"
+  huggingface:
+    api_key: "${HF_API_KEY}"
+    base_url: "https://router.huggingface.co/v1"
+    
+  # OpenAI settings (if provider is openai)
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+    
+  # Ollama settings (if provider is ollama)
+  ollama:
+    host: "http://localhost:11434"
+    model: "llama3.1:8b"
+
+automation:
+  # Safety settings
+  confirm_destructive: true      # Ask before delete/close/kill
+  confirm_system_changes: true   # Ask before changing settings
+  allowed_paths:                 # Paths JARVIS can access freely
+    - "C:\\Users\\${USERNAME}\\Documents"
+    - "C:\\Users\\${USERNAME}\\Downloads"
+    - "C:\\Users\\${USERNAME}\\Desktop"
+  blocked_paths:                 # Paths JARVIS cannot access
+    - "C:\\Windows"
+    - "C:\\Program Files"
+    - "C:\\Program Files (x86)"
+
+modules:
+  system_info: true
+  file_operations: true
+  app_control: true
+  web_search: true
+  browser_automation: true
+  whatsapp: true
+  vscode: true
+  scheduler: true
+  clipboard: true
+  window_management: true
+
+browser:
+  headless: false             # show browser window when automating login
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "jarvis.log"
+  max_size_mb: 10
+  backup_count: 3

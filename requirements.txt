@@ -1,0 +1,59 @@
+# =============================================================================
+# JARVIS - Python Dependencies
+# Install: pip install -r requirements.txt
+# After install, also run: playwright install chromium
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# VOICE — Speech input & output
+# -----------------------------------------------------------------------------
+pyttsx3>=2.90              # Text-to-Speech: Jarvis speaks responses aloud
+speechrecognition>=3.10    # Speech-to-Text: converts your voice to text
+pyaudio>=0.2.13            # Microphone access for voice listening (Windows)
+
+# -----------------------------------------------------------------------------
+# SYSTEM AUTOMATION — Control PC apps, keyboard, mouse, windows
+# -----------------------------------------------------------------------------
+pyautogui>=0.9.54          # Mouse click, type text, press keys, screenshots
+psutil>=5.9.0              # CPU, RAM, disk, battery, running processes info
+pywin32>=306               # Windows API: window focus, clipboard, COM (Word/Excel)
+pynput>=1.7.6              # Keyboard/mouse input monitoring and control
+
+# -----------------------------------------------------------------------------
+# AUDIO — System volume control
+# -----------------------------------------------------------------------------
+pycaw>=20240210            # Get/set Windows system volume (mute, volume 50%)
+comtypes>=1.2.0            # Required by pycaw and pyttsx3 on Windows
+
+# -----------------------------------------------------------------------------
+# AI / LLM — Understand natural language and plan tasks
+# -----------------------------------------------------------------------------
+openai>=1.0.0              # Connect to Groq, Gemini, OpenRouter, OpenAI, Ollama
+requests>=2.31.0           # HTTP calls for Grok/xAI and other APIs
+
+# -----------------------------------------------------------------------------
+# BROWSER AUTOMATION — Website login, fill forms, upload files
+# -----------------------------------------------------------------------------
+playwright>=1.40.0         # Control Chrome: login to websites, click, type, upload
+                           # Run after install: playwright install chromium
+
+# -----------------------------------------------------------------------------
+# CONFIGURATION — Settings and API keys
+# -----------------------------------------------------------------------------
+python-dotenv>=1.0.0       # Load API keys from .env file
+pyyaml>=6.0.1              # Read config/local.yaml settings
+
+# -----------------------------------------------------------------------------
+# UTILITIES
+# -----------------------------------------------------------------------------
+colorama>=0.4.6            # Colored terminal output on Windows
+rich>=13.0.0               # Pretty console logs and debug output
+schedule>=1.2.0            # Scheduled tasks / routines (future feature)
+
+# -----------------------------------------------------------------------------
+# OPTIONAL — Uncomment if needed
+# -----------------------------------------------------------------------------
+# edge-tts>=6.1.0          # Better quality TTS (set voice.tts_engine: "edge")
+# ollama>=0.1.0              # Local LLM without API key
+# pvporcupine>=3.0.0         # Accurate wake word detection ("jarvis")
+# openai-whisper             # Offline speech recognition (set voice.stt_engine: "whisper")

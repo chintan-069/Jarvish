@@ -1,0 +1,76 @@
+# JARVIS Local Configuration
+# Copy this to config/local.yaml and customize
+# This file is gitignored - safe for secrets
+
+jarvis:
+  name: "JARVIS"
+  wake_word: "jarvis"
+  response_timeout: 15
+  continuous_mode: true
+  always_listen: false
+
+voice:
+  phrase_time_limit: 25
+  tts_engine: "pyttsx3"  # or "edge" for better quality
+  rate: 175
+  volume: 0.95
+  voice_id: null  # Set to specific voice ID if desired
+  
+  stt_engine: "google"  # "google" or "whisper"
+  language: "en-US"
+  energy_threshold: 300
+  pause_threshold: 0.8
+
+ai:
+  provider: "groq"  # groq, gemini, openrouter, together, deepinfra, nvidia, cerebras, huggingface, openai, ollama
+  model: "llama-3.1-70b-versatile"
+  temperature: 0.3
+  max_tokens: 2000
+  agent_mode: true
+  max_agent_iterations: 5
+  
+  groq:
+    api_key: "${GROQ_API_KEY}"
+  gemini:
+    api_key: "${GOOGLE_API_KEY}"
+  openrouter:
+    api_key: "${OPENROUTER_API_KEY}"
+  
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+  
+  ollama:
+    host: "http://localhost:11434"
+    model: "llama3.1:8b"
+
+automation:
+  confirm_destructive: true
+  confirm_system_changes: true
+  allowed_paths:
+    - "C:\\Users\\${USERNAME}\\Documents"
+    - "C:\\Users\\${USERNAME}\\Downloads"
+    - "C:\\Users\\${USERNAME}\\Desktop"
+    - "C:\\Users\\${USERNAME}\\Pictures"
+    - "C:\\Users\\${USERNAME}\\Videos"
+    - "C:\\Users\\${USERNAME}\\Music"
+  blocked_paths:
+    - "C:\\Windows"
+    - "C:\\Program Files"
+    - "C:\\Program Files (x86)"
+    - "C:\\System Volume Information"
+
+modules:
+  system_info: true
+  file_operations: true
+  app_control: true
+  web_search: true
+  scheduler: true
+  clipboard: true
+  window_management: true
+
+logging:
+  level: "DEBUG"
+  file: "jarvis.log"
+  max_size_mb: 10
+  backup_count: 5
